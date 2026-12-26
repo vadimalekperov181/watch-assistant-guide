@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Мой помощник на Apple Watch</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101714; color: #eef4f1; }
+    * { box-sizing: border-box; }
+    main { max-width: 650px; margin: auto; padding: 28px 16px 48px; }
+    h1 { font-size: clamp(26px, 7vw, 41px); margin: 0 0 12px; line-height: 1.12; }
+    h2 { font-size: 19px; margin: 0 0 10px; }
+    p, li { line-height: 1.53; }
+    p { margin: 8px 0; }
+    section { padding: 16px; border: 1px solid #364a40; border-radius: 16px; margin-top: 16px; background: #19221e; }
+    a { color: #a7ebc3; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; margin: 7px 4px 0 0; padding: 8px 12px; border: 1px solid #7ec5a0; border-radius: 9px; background: #a7ebc3; color: #12281b; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .quiet { background: transparent; color: #c3eed5; border-color: #537061; }
+    .muted { color: #b4c7bd; }
+    input { width: 100%; padding: 10px; border: 1px solid #567163; border-radius: 8px; background: #101714; color: inherit; font: inherit; }
+    label { display: block; margin: 12px 0 5px; }
+    ol { padding-left: 23px; margin: 8px 0; }
+    li + li { margin-top: 7px; }
+    code { color: #c0e8d1; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Мой помощник на Apple Watch</h1>
+    <section>
+      <h2>Свежий адрес</h2>
+      <p id="status" class="muted" aria-live="polite">Получаем адрес…</p>
+      <a id="open" class="button" rel="noreferrer" hidden>Открыть помощника на iPhone</a>
+      <button id="refresh" class="button quiet" type="button">Обновить адрес</button>
+      <label for="endpoint">Адрес для быстрого запуска команды</label>
+      <input id="endpoint" readonly>
+      <button id="copy-endpoint" class="button quiet" type="button" disabled>Скопировать адрес</button>
+      <p class="muted">В готовой команде можно вставить этот адрес в блок POST и проверить ответ. Для автоматического обновления добавь GET по инструкции ниже.</p>
+    </section>
+    <section>
+      <h2>1. Создай команду на iPhone</h2>
+      <ol>
+        <li>Открой <b>«Команды»</b>, нажми <b>+</b> и назови команду <b>«Мой помощник»</b>. Если она уже есть, открой её кнопкой <b>…</b>.</li>
+        <li>Первое действие — <b>«Запросить входные данные»</b>. Найди его по словам <b>«входные данные»</b>. Выбери тип <b>«Текст»</b> и напиши подсказку <b>«Ваш вопрос?»</b>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>2. Добавь GET для свежего адреса</h2>
+      <ol>
+        <li>Добавь <b>«Получить содержимое URL»</b>. Если блок появился внизу, удерживай его за название и перетащи после первого действия, перед блоком POST.</li>
+        <li>Нажми <b>«Скопировать ссылку для GET»</b> ниже и вставь её в поле URL нового блока.</li>
+        <li>Поставь курсор после знака <code>=</code> и выбери над клавиатурой синюю переменную <b>«Текущая дата»</b>. В дополнительных параметрах проверь, что метод — <b>GET</b>.</li>
+      </ol>
+      <label for="locator">Ссылка для GET</label>
+      <input id="locator" readonly>
+      <button id="copy-locator" class="button quiet" type="button">Скопировать ссылку для GET</button>
+    </section>
+    <section>
+      <h2>3. Настрой POST для вопроса</h2>
+      <ol>
+        <li>Открой старый блок POST или добавь второй <b>«Получить содержимое URL»</b> и укажи метод <b>POST</b>.</li>
+        <li>Очисти его поле URL, нажми <b>«Выбрать переменную»</b> и тапни на синюю надпись под блоком <b>GET</b>. В поле URL должна появиться переменная с содержимым GET.</li>
+        <li>В <b>«Заголовках»</b> слева должно быть <code>Authorization</code>, справа — твоя строка доступа с <code>Bearer</code> в начале. Если добавляешь команду с нуля, открой код подключения на ПК по адресу <code>http://127.0.0.1:18183/</code>. Введи этот код на странице помощника на iPhone и нажми <b>«Скопировать строку доступа»</b>.</li>
+        <li>В разделе <b>«Тело запроса»</b> выбери <b>JSON</b>. Добавь поле типа <b>«Текст»</b>. Слева напиши <code>question</code>, справа через <b>«Выбрать переменную»</b> нажми на синюю надпись под самым первым блоком <b>«Запросить входные данные»</b>.</li>
+        <li>Последним поставь <b>«Показать результат»</b>. Покажи результат нижнего блока, того, у которого стоит <b>POST</b>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>4. Проверь и перенеси на часы</h2>
+      <ol>
+        <li>На iPhone нажми <b>▶</b>. Введи «Что такое Solana?» и нажми <b>«Готово»</b>. При запросе доступа к адресу нажми <b>«Разрешить»</b>.</li>
+        <li>Когда появится ответ, нажми <b>ⓘ</b> в редакторе и включи <b>«Отображение на Apple Watch»</b>.</li>
+        <li>На часах открой <b>«Команды» → «Мой помощник»</b> и продиктуй вопрос через микрофон. Часам нужен интернет через iPhone рядом, Wi‑Fi или сотовую связь.</li>
+      </ol>
+      <p class="muted">ПК с помощником должен оставаться включённым и подключённым к интернету.</p>
+      <p><a href="https://support.apple.com/ru-ru/guide/shortcuts/apd5888b0858/ios">Справка Apple по Apple Watch</a></p>
+    </section>
+  </main>
+  <script>
+    const locator = 'https://gist.githubusercontent.com/vadimalekperov181/7cc90f1050682a8cc73a5dd011c5ef86/raw/watch-address.txt?v=';
+    const byId = id => document.getElementById(id);
+    byId('locator').value = locator;
+
+    async function refresh() {
+      byId('status').textContent = 'Получаем адрес…';
+      byId('open').hidden = true;
+      byId('endpoint').value = '';
+      byId('copy-endpoint').disabled = true;
+      byId('refresh').disabled = true;
+      try {
+        const response = await fetch(locator + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error();
+        const address = new URL((await response.text()).trim());
+        if (!/^https:\/\/(?:[a-z0-9-]+\.app\.lhr\.life|[a-z0-9-]+\.tunnl\.gg)\/ask$/.test(address.href)) throw new Error();
+        byId('endpoint').value = address.href;
+        byId('open').href = address.origin;
+        byId('open').hidden = false;
+        byId('copy-endpoint').disabled = false;
+        byId('status').textContent = 'Адрес получен.';
+      } catch {
+        byId('status').textContent = 'Свежий адрес пока недоступен. Проверь интернет и нажми «Обновить адрес».';
+      } finally {
+        byId('refresh').disabled = false;
+      }
+    }
+
+    function copy(buttonId, fieldId) {
+      const button = byId(buttonId);
+      const field = byId(fieldId);
+      button.addEventListener('click', async () => {
+        const label = button.textContent;
+        try {
+          await navigator.clipboard.writeText(field.value);
+          button.textContent = 'Скопировано';
+          setTimeout(() => { button.textContent = label; }, 1200);
+        } catch {
+          field.focus();
+          field.select();
+        }
+      });
+    }
+
+    copy('copy-locator', 'locator');
+    copy('copy-endpoint', 'endpoint');
+    byId('refresh').addEventListener('click', refresh);
+    refresh();
+  </script>
+</body>
+</html>
